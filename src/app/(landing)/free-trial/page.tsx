@@ -7,7 +7,7 @@ import { FaqList } from "@/components/sections";
 import { CheckList, Container, Section, SectionHeading } from "@/components/ui";
 import { cities } from "@/data/cities";
 import type { Faq } from "@/data/faqs";
-import { residentialPlans, site } from "@/data/site";
+import { residentialPlans, site, trialWeeks, trialWeeksText } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 import { TrialForm } from "./TrialForm";
 
@@ -15,13 +15,11 @@ import { TrialForm } from "./TrialForm";
 // and it's kept out of search so it doesn't compete with /can-to-curb.
 // Kept out of search (noindex) but with full share tags, since ad clicks and shared links land here.
 export const metadata: Metadata = pageMeta(
-  "Make Trash Day Easier: Try Us Free for 2 Weeks",
-  "We roll your trash and recycling bins to the curb and bring them back after pickup. Columbus, Ohio and nearby suburbs. Try it free for 2 weeks, no payment required.",
+  "Make Trash Day Easier: Try Us Free for 1 Week",
+  `We roll your trash and recycling bins to the curb and bring them back after pickup. Columbus, Ohio and nearby suburbs. Try it free for ${trialWeeksText}, no payment required.`,
   "/free-trial",
   { noindex: true },
 );
-
-const weeks = Math.round(site.trialDays / 7);
 
 const anchors = [
   { label: "How It Works", href: "#how-it-works" },
@@ -33,7 +31,7 @@ const anchors = [
 
 const faqs: Faq[] = [
   {
-    q: `What is the free ${weeks}-week trial?`,
+    q: `What is the free ${trialWeeks}-week trial?`,
     a: `For ${site.trialDays} days we roll your trash and recycling bins to the curb on collection day and bring them back afterward, at no cost. No payment is needed to get started.`,
   },
   {
@@ -129,7 +127,7 @@ export default function FreeTrialPage() {
               </p>
               <div className="mt-8 rounded-3xl bg-white/10 p-6 ring-1 ring-white/20">
                 <p className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  Try us <span className="text-amber-cta">free</span> for {weeks} weeks!
+                  Try us <span className="text-amber-cta">free</span> for {trialWeeksText}!
                 </p>
                 <p className="mt-2 text-white/80">See how easy trash day can be before you choose a monthly plan.</p>
                 <CtaButton className="mt-5 w-full sm:w-auto">Start my free trial</CtaButton>
@@ -178,7 +176,7 @@ export default function FreeTrialPage() {
             ))}
           </ol>
           <div className="mt-10 text-center">
-            <CtaButton>Start my free {weeks}-week trial</CtaButton>
+            <CtaButton>Start my free {trialWeeks}-week trial</CtaButton>
           </div>
         </Section>
 
@@ -204,7 +202,7 @@ export default function FreeTrialPage() {
             <SectionHeading
               center
               eyebrow="Free trial"
-              title={`Start your free ${weeks}-week trial`}
+              title={`Start your free ${trialWeeks}-week trial`}
               intro="Tell us a little about your home. It takes about two minutes, and our team will contact you to confirm availability and get you started."
             />
             <div className="mt-10 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-line sm:p-10">
@@ -219,7 +217,7 @@ export default function FreeTrialPage() {
             center
             eyebrow="Simple monthly plans"
             title="Pick the plan that fits your curb"
-            intro={`Every plan starts with your free ${weeks}-week trial. No contracts, no pressure.`}
+            intro={`Every plan starts with your free ${trialWeeks}-week trial. No contracts, no pressure.`}
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {residentialPlans.map((p) => (
@@ -249,7 +247,7 @@ export default function FreeTrialPage() {
                       : "bg-white text-ink ring-1 ring-line hover:ring-ink/30"
                   }`}
                 >
-                  Try it free for {weeks} weeks
+                  Try it free for {trialWeeksText}
                 </a>
               </div>
             ))}
@@ -315,7 +313,7 @@ export default function FreeTrialPage() {
                   Ready for an easier trash day?
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">
-                  Try us free for {weeks} weeks. No payment, no contract.
+                  Try us free for {trialWeeksText}. No payment, no contract.
                 </p>
                 <CtaButton className="mt-8">Start my free trial</CtaButton>
               </div>

@@ -8,7 +8,7 @@ import { pageMeta, planOffers, serviceSchema } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Trash Can to Curb Service in Columbus, OH",
-  "We roll your trash and recycling cans to the curb and back every week. Serving Columbus, Dublin, Westerville, Upper Arlington, New Albany and more. First 2 weeks free.",
+  "We roll your trash and recycling cans to the curb and back every week. Serving Columbus, Dublin, Westerville, Upper Arlington, New Albany and more. First week free.",
   "/can-to-curb",
 );
 

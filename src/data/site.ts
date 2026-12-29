@@ -17,7 +17,7 @@ export const site = {
   // Center of the service area (downtown Columbus) and how far out it reaches, for local search.
   geo: { latitude: 39.9612, longitude: -82.9988, radiusMeters: 48000 },
   // Bump when page content changes meaningfully; feeds the sitemap and llms.txt.
-  updated: "2026-11-27",
+  updated: "2026-12-29",
   tagline: "Central Ohio's trash day, handled.",
   description:
     "Locally owned Columbus, Ohio company providing reliable trash can-to-curb and valet trash services for homeowners, apartment communities, and rental properties throughout Columbus and surrounding suburbs.",
@@ -34,8 +34,13 @@ export const site = {
     "Photo-verified service",
     "Fully insured",
   ],
-  trialDays: 14,
+  // Free trial length. Drives the wording site-wide and the Stripe Checkout trial. Use whole weeks.
+  trialDays: 7,
 };
+
+export const trialWeeks = Math.round(site.trialDays / 7);
+/** "1 week", "2 weeks". For "1-week trial", use `${trialWeeks}-week`. */
+export const trialWeeksText = `${trialWeeks} ${trialWeeks === 1 ? "week" : "weeks"}`;
 
 export type Plan = {
   id: "neighbor" | "buckeye" | "estate";
