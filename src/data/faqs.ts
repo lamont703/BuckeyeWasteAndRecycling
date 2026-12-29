@@ -19,7 +19,7 @@ export const residentialFaqs: Faq[] = [
   },
   {
     q: "Is there a contract?",
-    a: "No long-term contracts. Your first two weeks are free, and after that you can cancel anytime with notice before your next billing date.",
+    a: "No long-term contracts. Your first week is free, and after that you can cancel anytime with notice before your next billing date.",
   },
   {
     q: "Who is coming to my property?",

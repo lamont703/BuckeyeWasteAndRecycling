@@ -1,7 +1,7 @@
 // One entry per public page. Drives share images (/og/...), breadcrumbs, the sitemap and llms.txt,
 // so a new page only needs an entry here plus a pageMeta() call.
 import { cities, type City } from "./cities";
-import { site } from "./site";
+import { site, trialWeeksText } from "./site";
 
 export type PageInfo = {
   path: string;
@@ -17,8 +17,6 @@ export type PageInfo = {
   /** false for ad landing pages and post-signup pages kept out of search. */
   index?: boolean;
 };
-
-const weeks = Math.round(site.trialDays / 7);
 
 export const staticPages: PageInfo[] = [
   {
@@ -136,7 +134,7 @@ export const staticPages: PageInfo[] = [
   {
     path: "/free-trial",
     name: "Free Trial",
-    ogEyebrow: `Try it free for ${weeks} weeks`,
+    ogEyebrow: `Try it free for ${trialWeeksText}`,
     ogTitle: "Make trash day easier. We'll roll your cans out and back.",
     summary: "Ad landing page for the free trial.",
     priority: 0,
